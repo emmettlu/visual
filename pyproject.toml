@@ -6,10 +6,10 @@ build-backend = "hatchling.build"
 name = "yolov5-gesture-detection"
 version = "0.1.0"
 description = "YOLOv5 gesture detection system with PyQt5 GUI"
-readme = "readme.txt.txt"
-requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
-authors = [{ name = "chenming", email = "" }]
+readme = "README.md"
+requires-python = "==3.14.*"
+license = "GPL-3.0"
+authors = [{ name = "chenming" }]
 keywords = [
   "computer-vision",
   "gesture-detection",
@@ -21,25 +21,30 @@ classifiers = [
   "Intended Audience :: Developers",
   "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.8",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
   "Topic :: Scientific/Engineering :: Image Recognition",
 ]
 
 dependencies = [
   "Pillow>=8.3.0",
-  "PyQt5>=5.15.0",
+  "PyQt5>=5.15.0,<5.15.11",
   "PyYAML>=5.4.0",
+  "gitpython>=3.1.30",
   "matplotlib>=3.4.0",
   "numpy>=1.21.0",
   "opencv-python>=4.5.0",
+  "pandas>=1.1.4",
+  "psutil>=5.9.0",
   "requests>=2.26.0",
+  "scipy>=1.4.1",
+  "seaborn>=0.11.0",
+  "thop>=0.1.1",
   "torch>=1.13.0",
   "torchvision>=0.14.0",
   "tqdm>=4.62.0",
+  "ultralytics>=8.2.64",
+  "pyttsx3>=2.90",
 ]
 
 [project.optional-dependencies]
@@ -50,11 +55,13 @@ dev = [
 ]
 
 [tool.uv]
-python-version = "3.9"
+required-environments = [
+  "sys_platform == 'win32' and platform_machine == 'AMD64'"
+]
 
 [tool.black]
 line-length = 120
-target-version = ["py39"]
+target-version = ["py314"]
 include = '\.pyi?$'
 extend-exclude = '''
 /(
@@ -72,7 +79,9 @@ extend-exclude = '''
 
 [tool.ruff]
 line-length = 120
-target-version = "py39"
+target-version = "py314"
+
+[tool.ruff.lint]
 select = ["E", "W", "F", "I"]
 ignore = ["E501"]
 
